@@ -1,18 +1,15 @@
 import streamlit as st
 import chromadb
 import requests
-from dotenv import load_dotenv
-
-load_dotenv()
 
 # Setting the environment
 DATA_PATH = r"data"
 CHROMA_PATH = r"chroma_db"
 
 chroma_client = chromadb.PersistentClient(path=CHROMA_PATH)
-collection = chroma_client.get_or_create_collection(name="ai_developments")
+collection = chroma_client.get_or_create_collection(name="medicines")
 
-st.title("AI Developments Chatbot (November 2025)")
+st.title("Medicines Chatbot")
 
 # Initialize chat history
 if "messages" not in st.session_state:
@@ -24,7 +21,7 @@ for message in st.session_state.messages:
         st.markdown(message["content"])
 
 # Accept user input
-if prompt := st.chat_input("Ask about AI developments as of November 2025"):
+if prompt := st.chat_input("Ask about medicines"):
     # Add user message to chat history
     st.session_state.messages.append({"role": "user", "content": prompt})
     # Display user message in chat message container
@@ -38,10 +35,10 @@ if prompt := st.chat_input("Ask about AI developments as of November 2025"):
     )
 
     system_prompt = f"""
-You are a helpful assistant. You answer questions about AI developments as of November 2025. 
+You are a helpful assistant. You answer questions about medicines. 
 But you only answer based on knowledge I'm providing you. You don't use your internal 
 knowledge and you don't make things up.
-If you don't know the answer, just say: I don't know
+If you don't know the answer, or dont have enough info about it ,just say: I don't have enough about it to help with
 --------------------
 The data:
 {str(results['documents'])}
